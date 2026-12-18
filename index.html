@@ -7,16 +7,12 @@
 <meta name="theme-color" content="#0f766e">
 <title>DABBERLI – دبّرلي</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
- --teal:#0f766e;--dark:#123b3a;--gold:#f59e0b;
- --bg:#f4f8f7;--line:#e2e8f0;--muted:#64748b;
-}
+:root{--teal:#0f766e;--dark:#123b3a;--gold:#f59e0b;--bg:#f4f8f7;--line:#e2e8f0;--muted:#64748b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:system-ui,sans-serif;color:#153333}
 header{background:linear-gradient(135deg,#0f766e,#164e63);color:white;padding:22px 18px 26px;border-radius:0 0 25px 25px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{font-size:23px;font-weight:900}
 .brand small{display:block;font-size:13px;font-weight:500}
 .lang,.adminBtn{border:1px solid #ffffff80;background:#ffffff18;color:white;padding:9px 12px;border-radius:12px;font-weight:700}
@@ -26,11 +22,11 @@ header p{color:#e2f4f1}
 .search input{border:0;outline:0;flex:1;min-width:0}
 .search button,.primary{background:var(--gold);color:#172c2b;border:0;border-radius:11px;padding:11px 15px;font-weight:800}
 main{max-width:850px;margin:auto;padding:18px 15px 100px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:22px 2px 12px}
 .section-title h2{font-size:18px;margin:0}
 .sub{font-size:12px;color:var(--muted)}
 .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cat{background:white;border:1px solid var(--line);border-radius:16px;padding:15px 8px;text-align:center;cursor:pointer}
+.cat{background:white;border:1px solid var(--line);border-radius:16px;padding:15px 8px;text-align:center;cursor:pointer;color:#153333}
 .cat span{display:block;font-size:25px;margin-bottom:6px}
 .cat b{font-size:13px}
 .filters{display:flex;gap:8px;overflow:auto;padding:5px 0 12px}
@@ -38,8 +34,7 @@ main{max-width:850px;margin:auto;padding:18px 15px 100px}
 .chip.active{background:#d9f3ed;border-color:#7dd3c7;color:#075e55;font-weight:800}
 .cards{display:grid;gap:12px}
 .provider{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;display:flex;gap:12px}
-.avatar{width:75px;height:75px;border-radius:15px;background:#e0f2f1;display:grid;place-items:center;font-size:28px;flex:none;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar{width:60px;height:60px;border-radius:15px;background:#e0f2f1;display:grid;place-items:center;font-size:27px;flex:none}
 .info{min-width:0;flex:1}
 .info h3{margin:0 0 5px;font-size:17px}
 .info p{margin:4px 0;color:var(--muted);font-size:13px;line-height:1.5}
@@ -49,8 +44,10 @@ main{max-width:850px;margin:auto;padding:18px 15px 100px}
 .wa{background:#dcfce7;color:#166534}
 .call{background:#e0f2fe;color:#075985}
 .reviewBtn{background:#fef3c7;color:#92400e}
+.workImages{display:flex;gap:7px;overflow:auto;margin-top:9px}
+.workImages img{width:105px;height:85px;object-fit:cover;border-radius:10px}
 .add{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(92%,500px);padding:15px;background:var(--dark);color:white;border:0;border-radius:16px;font-size:15px;font-weight:900;box-shadow:0 8px 25px #123b3a40}
-dialog{border:0;border-radius:20px;width:min(92%,480px);padding:20px;box-shadow:0 20px 70px #0003}
+dialog{border:0;border-radius:20px;width:min(92%,480px);max-height:88vh;overflow:auto;padding:20px;box-shadow:0 20px 70px #0003}
 dialog::backdrop{background:#0f172a88}
 dialog h2{margin-top:0}
 label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
@@ -72,19 +69,15 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}
 .notice{padding:10px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:13px;margin-top:10px;white-space:pre-wrap}
 .notice.error{background:#fee2e2;color:#991b1b}
 .hidden{display:none!important}
-@media(min-width:600px){
- .categories{grid-template-columns:repeat(6,1fr)}
-}
+button:disabled{opacity:.55;cursor:wait}
+@media(min-width:600px){.categories{grid-template-columns:repeat(6,1fr)}}
 </style>
 </head>
-
 <body>
 
 <header>
  <div class="top">
-  <div class="brand">DABBERLI
-   <small>دبّرلي · Services près de chez vous</small>
-  </div>
+  <div class="brand">DABBERLI<small>دبّرلي · Services près de chez vous</small></div>
   <div>
    <button class="adminBtn" id="adminBtn">دخول المدير</button>
    <button class="lang" id="lang">FR</button>
@@ -99,7 +92,6 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}
 </header>
 
 <main>
-
  <div class="section-title">
   <h2 id="catTitle">اختار الخدمة</h2>
   <span class="sub">صفاقس · Sfax</span>
@@ -110,16 +102,14 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}
   <h2 id="listTitle">مقدمو الخدمات</h2>
   <span class="sub" id="count"></span>
  </div>
-
  <div class="filters" id="filters"></div>
- <div class="cards" id="cards"></div>
+ <div class="cards" id="cards"><div class="empty">جاري تحميل الخدمات...</div></div>
 
  <section id="adminPanel" class="panel hidden">
   <div class="section-title">
    <h2>لوحة إدارة DABBERLI</h2>
    <button id="logoutBtn" class="cancel">خروج</button>
   </div>
-
   <label>إدارة الخدمات</label>
   <select id="adminFilter">
    <option value="pending">في انتظار الموافقة</option>
@@ -128,9 +118,7 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}
    <option value="all">كل الخدمات</option>
   </select>
   <div id="adminList"></div>
-
   <hr>
-
   <h3>إدارة التقييمات ⭐</h3>
   <select id="reviewFilter">
    <option value="pending">تقييمات تنتظر الموافقة</option>
@@ -141,34 +129,24 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}
   <div id="adminReviews"></div>
   <div id="adminMessage"></div>
  </section>
-
  <footer>DABBERLI · Sfax · دبّرلي</footer>
 </main>
 
 <button class="add" id="addBtn">＋ أضف خدمتك مجاناً</button>
 
-<!-- PROVIDER FORM -->
 <dialog id="form">
  <h2>أضف خدمتك</h2>
  <form id="providerForm">
   <label>الاسم الكامل</label>
   <input name="name" required maxlength="60">
-
   <label>رقم الهاتف</label>
   <input name="phone" required inputmode="tel" pattern="[+0-9 ]{8,16}">
-
   <label>نوع الخدمة</label>
   <select name="category" id="categorySelect" required></select>
-
   <label>المنطقة في صفاقس</label>
   <input name="area" required placeholder="صفاقس المدينة، ساقية الزيت...">
-
-  <label>رابط صورة مقدم الخدمة (اختياري)</label>
-  <input name="photo_url" type="url" placeholder="https://...">
-
   <label>وصف مختصر</label>
   <textarea name="description" maxlength="240"></textarea>
-
   <div class="row">
    <button type="button" class="cancel" id="closeBtn">إلغاء</button>
    <button class="primary" type="submit" id="submitBtn">إرسال الطلب</button>
@@ -178,15 +156,12 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}
  </form>
 </dialog>
 
-<!-- REVIEW FORM -->
 <dialog id="reviewDialog">
  <h2>قيّم مقدم الخدمة ⭐</h2>
  <form id="reviewForm">
   <input type="hidden" name="provider_id" id="reviewProvider">
-
   <label>اسمك</label>
   <input name="reviewer_name" required maxlength="60">
-
   <label>التقييم</label>
   <select name="rating" required>
    <option value="5">⭐⭐⭐⭐⭐ ممتاز</option>
@@ -195,10 +170,8 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}
    <option value="2">⭐⭐ متوسط</option>
    <option value="1">⭐ ضعيف</option>
   </select>
-
   <label>تعليقك</label>
   <textarea name="comment" maxlength="300" required></textarea>
-
   <div class="row">
    <button type="button" class="cancel" id="closeReview">إلغاء</button>
    <button type="submit" class="primary" id="reviewSubmit">إرسال التقييم</button>
@@ -207,19 +180,16 @@ footer{text-align:center;color:#94a3b8;font-size:11px;padding:20px}
  </form>
 </dialog>
 
-<!-- ADMIN LOGIN -->
 <dialog id="loginDialog">
  <h2>دخول المدير</h2>
  <form id="loginForm">
   <label>البريد الإلكتروني</label>
   <input id="adminEmail" type="email" required autocomplete="username">
-
   <label>كلمة السر</label>
   <input id="adminPassword" type="password" required autocomplete="current-password">
-
   <div class="row">
    <button type="button" class="cancel" id="cancelLogin">إلغاء</button>
-   <button type="submit" class="primary">دخول</button>
+   <button type="submit" class="primary" id="loginSubmit">دخول</button>
   </div>
   <div id="loginMessage"></div>
  </form>
@@ -250,113 +220,90 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 
-function showMessage(id,text,error=false){
+function showMessage(id,message,error=false){
  const el=$(id);
  el.className="notice"+(error?" error":"");
- el.textContent=text;
+ el.textContent=message;
 }
-
 function clearMessage(id){
  $(id).className="";
  $(id).textContent="";
 }
-
 function whatsappNumber(phone){
  let n=String(phone||"").replace(/\D/g,"");
  if(n.startsWith("216"))return n;
  if(n.startsWith("0"))return "216"+n.slice(1);
  return "216"+n;
 }
-
 function ratingInfo(id){
  const list=reviews.filter(r=>r.provider_id===id);
  if(!list.length)return {avg:0,count:0};
- const avg=list.reduce((sum,r)=>sum+Number(r.rating),0)/list.length;
- return {avg,count:list.length};
+ return {
+  avg:list.reduce((sum,r)=>sum+Number(r.rating),0)/list.length,
+  count:list.length
+ };
 }
 
 function render(){
- $("headline").textContent=t(
-  "دبّرلي خدمتك، بسهولة!",
-  "Trouvez le bon service, facilement !"
- );
- $("tagline").textContent=t(
-  "تلقى الحرفي والخدمة اللي تحتاجها في صفاقس.",
-  "Trouvez un professionnel à Sfax."
- );
- $("q").placeholder=t(
-  "شنوة الخدمة اللي تبحث عليها؟",
-  "Quel service recherchez-vous ?"
- );
+ $("headline").textContent=t("دبّرلي خدمتك، بسهولة!","Trouvez le bon service, facilement !");
+ $("tagline").textContent=t("تلقى الحرفي والخدمة اللي تحتاجها في صفاقس.","Trouvez un professionnel à Sfax.");
+ $("q").placeholder=t("شنوة الخدمة اللي تبحث عليها؟","Quel service recherchez-vous ?");
  $("searchBtn").textContent=t("بحث","Chercher");
  $("catTitle").textContent=t("اختار الخدمة","Choisir un service");
  $("listTitle").textContent=t("مقدمو الخدمات","Prestataires");
  $("addBtn").textContent=t("＋ أضف خدمتك مجاناً","＋ Ajouter mon service");
  $("lang").textContent=lang==="ar"?"FR":"ع";
- $("adminBtn").textContent=isAdmin?
-  t("لوحة الإدارة","Administration"):
-  t("دخول المدير","Connexion admin");
+ $("adminBtn").textContent=isAdmin?t("لوحة الإدارة","Administration"):t("دخول المدير","Connexion admin");
 
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
 
  $("categories").innerHTML=cats.map(c=>`
-  <button class="cat" data-cat="${c.id}">
+  <button type="button" class="cat" data-cat="${c.id}">
    <span>${c.icon}</span><b>${c[lang]}</b>
   </button>`).join("");
 
  $("filters").innerHTML=
- `<button class="chip ${active==="all"?"active":""}" data-filter="all">${t("الكل","Tout")}</button>`+
- cats.map(c=>`
-  <button class="chip ${active===c.id?"active":""}" data-filter="${c.id}">
-   ${c[lang]}
-  </button>`).join("");
+ `<button type="button" class="chip ${active==="all"?"active":""}" data-filter="all">${t("الكل","Tout")}</button>`+
+ cats.map(c=>`<button type="button" class="chip ${active===c.id?"active":""}" data-filter="${c.id}">${c[lang]}</button>`).join("");
 
- const list=providers.filter(p=>
-  (active==="all"||p.category===active)&&
-  (!query||[
-   p.name,p.area,p.description,
-   cats.find(c=>c.id===p.category)?.[lang]
-  ].join(" ").toLowerCase().includes(query))
- );
+ const list=providers.filter(p=>{
+  const category=cats.find(c=>c.id===p.category);
+  const searchable=[p.name,p.area,p.description,category?.ar,category?.fr].join(" ").toLowerCase();
+  return (active==="all"||p.category===active)&&(!query||searchable.includes(query));
+ });
 
  $("count").textContent=list.length+" "+t("نتائج","résultats");
 
  $("cards").innerHTML=list.length?list.map(p=>{
   const c=cats.find(x=>x.id===p.category)||cats[0];
   const r=ratingInfo(p.id);
-  const phone=String(p.phone||"").replace(/\D/g,"");
-  const photo=p.photo_url?
-   `<img src="${esc(p.photo_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.parentElement.textContent='${c.icon}'">`:
-   c.icon;
-
+  const images=Array.isArray(p.work_images)?p.work_images:[];
   return `
    <article class="provider">
-    <div class="avatar">${photo}</div>
+    <div class="avatar">${c.icon}</div>
     <div class="info">
      <h3>${esc(p.name)}</h3>
      <p>📍 ${esc(p.area)} · ${c[lang]}</p>
      <p>${esc(p.description||"")}</p>
-     <div class="rating">
-      ${r.count?"⭐ "+r.avg.toFixed(1)+" / 5 · "+r.count+" "+t("تقييمات","avis"):t("لا توجد تقييمات بعد","Pas encore d'avis")}
-     </div>
+     <div class="rating">${r.count?"⭐ "+r.avg.toFixed(1)+" / 5 · "+r.count+" "+t("تقييمات","avis"):t("لا توجد تقييمات بعد","Pas encore d'avis")}</div>
+     ${images.length?`<div class="workImages">${images.map(url=>`<img src="${esc(url)}" alt="صورة من الأعمال" loading="lazy">`).join("")}</div>`:""}
      <div class="actions">
       <a class="wa" target="_blank" rel="noopener" href="https://wa.me/${whatsappNumber(p.phone)}">WhatsApp</a>
       <a class="call" href="tel:${esc(p.phone)}">${t("اتصال","Appeler")}</a>
-      <button class="reviewBtn" data-review="${esc(p.id)}">${t("قيّم الخدمة ⭐","Évaluer ⭐")}</button>
+      <button type="button" class="reviewBtn" data-review="${esc(p.id)}">${t("قيّم الخدمة ⭐","Évaluer ⭐")}</button>
      </div>
     </div>
    </article>`;
- }).join(""):`<div class="empty">${t("ما لقيناش نتائج.","Aucun résultat.")}</div>`;
+ }).join(""):`<div class="empty">${t("ما لقيناش نتائج. جرّب خدمة أخرى.","Aucun résultat. Essayez un autre service.")}</div>`;
 
- $("categorySelect").innerHTML=cats.map(c=>
-  `<option value="${c.id}">${c[lang]}</option>`
- ).join("");
+ $("categorySelect").innerHTML=cats.map(c=>`<option value="${c.id}">${c[lang]}</option>`).join("");
 }
 
 async function loadProviders(){
+ $("cards").innerHTML='<div class="empty">جاري تحميل الخدمات...</div>';
  const {data,error}=await db.from("providers")
-  .select("id,name,phone,category,area,description,status,photo_url")
+  .select("id,name,phone,category,area,description,status,work_images,created_at")
   .eq("status","approved")
   .order("created_at",{ascending:false});
 
@@ -372,63 +319,56 @@ async function loadProviders(){
 async function loadReviews(){
  const ids=providers.map(p=>p.id);
  if(!ids.length){reviews=[];return;}
-
  const {data,error}=await db.from("reviews")
   .select("id,provider_id,reviewer_name,rating,comment,status,created_at")
   .in("provider_id",ids)
   .eq("status","approved");
-
- if(error){reviews=[];return;}
- reviews=data||[];
+ reviews=error?[]:(data||[]);
 }
 
 async function verifyAdmin(){
- const {data:{user}}=await db.auth.getUser();
- if(!user)return false;
-
+ const {data:{user},error:userError}=await db.auth.getUser();
+ if(userError||!user)return false;
  const {data,error}=await db.from("admins")
-  .select("user_id")
-  .eq("user_id",user.id)
-  .maybeSingle();
-
+  .select("user_id").eq("user_id",user.id).maybeSingle();
  return !error&&!!data;
 }
 
 function renderAdmin(rows){
  const filter=$("adminFilter").value;
  const shown=filter==="all"?rows:rows.filter(p=>p.status===filter);
-
  if(!shown.length){
   $("adminList").innerHTML='<div class="empty">لا توجد خدمات في هذه القائمة.</div>';
   return;
  }
-
- $("adminList").innerHTML=shown.map(p=>`
-  <article class="adminCard">
-   <b>${esc(p.name)}</b>
-   <span class="status">${esc(p.status)}</span>
-   <p>الهاتف: ${esc(p.phone)}</p>
-   <p>الصنف: ${esc((cats.find(c=>c.id===p.category)||{}).ar||p.category)}</p>
-   <p>المنطقة: ${esc(p.area)}</p>
-   <p>${esc(p.description||"")}</p>
-   ${p.photo_url?`<p><a href="${esc(p.photo_url)}" target="_blank">عرض الصورة</a></p>`:""}
-   <div class="adminActions">
-    ${p.status!=="approved"?`<button class="approve" data-provider="${esc(p.id)}" data-status="approved">قبول</button>`:""}
-    ${p.status!=="rejected"?`<button class="reject" data-provider="${esc(p.id)}" data-status="rejected">رفض</button>`:""}
-    ${p.status!=="pending"?`<button data-provider="${esc(p.id)}" data-status="pending">إرجاع للانتظار</button>`:""}
-   </div>
-  </article>`).join("");
+ $("adminList").innerHTML=shown.map(p=>{
+  const images=Array.isArray(p.work_images)?p.work_images:[];
+  return `
+   <article class="adminCard">
+    <b>${esc(p.name)}</b> <span class="status">${esc(p.status)}</span>
+    <p>الهاتف: ${esc(p.phone)}</p>
+    <p>الصنف: ${esc((cats.find(c=>c.id===p.category)||{}).ar||p.category)}</p>
+    <p>المنطقة: ${esc(p.area)}</p>
+    <p>${esc(p.description||"")}</p>
+    ${images.length?`<div class="workImages">${images.map(url=>`<img src="${esc(url)}" alt="عمل" loading="lazy">`).join("")}</div>`:""}
+    <label>إضافة صور أعمال لهذا الحرفي</label>
+    <input type="file" accept="image/jpeg,image/png,image/webp" multiple data-upload="${esc(p.id)}">
+    <div class="adminActions">
+     ${p.status!=="approved"?`<button class="approve" data-provider="${esc(p.id)}" data-status="approved">قبول</button>`:""}
+     ${p.status!=="rejected"?`<button class="reject" data-provider="${esc(p.id)}" data-status="rejected">رفض</button>`:""}
+     ${p.status!=="pending"?`<button data-provider="${esc(p.id)}" data-status="pending">إرجاع للانتظار</button>`:""}
+    </div>
+   </article>`;
+ }).join("");
 }
 
 function renderAdminReviews(rows){
  const filter=$("reviewFilter").value;
  const shown=filter==="all"?rows:rows.filter(r=>r.status===filter);
-
  if(!shown.length){
   $("adminReviews").innerHTML='<div class="empty">لا توجد تقييمات هنا.</div>';
   return;
  }
-
  $("adminReviews").innerHTML=shown.map(r=>`
   <article class="adminCard">
    <b>${esc(r.reviewer_name)}</b>
@@ -436,29 +376,96 @@ function renderAdminReviews(rows){
    <p>${esc(r.comment)}</p>
    <span class="status">${esc(r.status)}</span>
    <div class="adminActions">
-    ${r.status!=="approved"?`<button class="approve" data-review-id="${r.id}" data-status="approved">قبول</button>`:""}
-    ${r.status!=="rejected"?`<button class="reject" data-review-id="${r.id}" data-status="rejected">رفض</button>`:""}
+    ${r.status!=="approved"?`<button class="approve" data-review-id="${esc(r.id)}" data-status="approved">قبول</button>`:""}
+    ${r.status!=="rejected"?`<button class="reject" data-review-id="${esc(r.id)}" data-status="rejected">رفض</button>`:""}
    </div>
   </article>`).join("");
 }
 
 async function loadAdminServices(){
  if(!isAdmin)return;
-
- const {data,error}=await db.from("providers")
-  .select("*").order("created_at",{ascending:false});
-
+ const {data,error}=await db.from("providers").select("*").order("created_at",{ascending:false});
  if(error){showMessage("adminMessage",error.message,true);return;}
  renderAdmin(data||[]);
 
- const {data:allReviews,error:reviewError}=await db.from("reviews")
-  .select("*").order("created_at",{ascending:false});
+ const {data:allReviews,error:reviewError}=await db.from("reviews").select("*").order("created_at",{ascending:false});
+ if(reviewError){showMessage("adminMessage",reviewError.message,true);return;}
+ renderAdminReviews(allReviews||[]);
+}
 
- if(reviewError){
-  showMessage("adminMessage",reviewError.message,true);
+async function updateProviderStatus(id,status){
+ const {error}=await db.from("providers").update({status}).eq("id",id);
+ if(error){showMessage("adminMessage",error.message,true);return;}
+ showMessage("adminMessage","تم تحديث حالة الخدمة بنجاح.");
+ await loadAdminServices();
+ await loadProviders();
+}
+
+async function updateReviewStatus(id,status){
+ const {error}=await db.from("reviews").update({status}).eq("id",id);
+ if(error){showMessage("adminMessage",error.message,true);return;}
+ showMessage("adminMessage","تم تحديث التقييم بنجاح.");
+ await loadAdminServices();
+ await loadProviders();
+}
+
+async function uploadWorkImages(providerId,input){
+ const files=Array.from(input.files||[]);
+ if(!files.length)return;
+ if(files.some(f=>!["image/jpeg","image/png","image/webp"].includes(f.type))){
+  showMessage("adminMessage","استعمل صور JPG أو PNG أو WEBP فقط.",true);
+  input.value="";
   return;
  }
- renderAdminReviews(allReviews||[]);
+ if(files.some(f=>f.size>5*1024*1024)){
+  showMessage("adminMessage","حجم كل صورة يجب ألا يتجاوز 5 ميغابايت.",true);
+  input.value="";
+  return;
+ }
+
+ input.disabled=true;
+ showMessage("adminMessage","جاري رفع الصور...");
+ const provider=providers.find(p=>p.id===providerId);
+ const {data:providerData,error:providerError}=await db.from("providers")
+  .select("work_images").eq("id",providerId).single();
+
+ if(providerError){
+  showMessage("adminMessage",providerError.message,true);
+  input.disabled=false;
+  return;
+ }
+
+ const existing=Array.isArray(providerData.work_images)?providerData.work_images:[];
+ const newUrls=[];
+
+ for(const file of files){
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=providerId+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+safeName;
+  const {error}=await db.storage.from("provider-works").upload(path,file,{
+   upsert:false,contentType:file.type
+  });
+  if(error){
+   showMessage("adminMessage","فشل رفع صورة: "+error.message,true);
+   input.disabled=false;
+   return;
+  }
+  const {data}=db.storage.from("provider-works").getPublicUrl(path);
+  if(data?.publicUrl)newUrls.push(data.publicUrl);
+ }
+
+ const {error:updateError}=await db.from("providers")
+  .update({work_images:[...existing,...newUrls]})
+  .eq("id",providerId);
+
+ input.disabled=false;
+ input.value="";
+ if(updateError){
+  showMessage("adminMessage","تم رفع الصور لكن تعذّر حفظ روابطها: "+updateError.message,true);
+  return;
+ }
+ showMessage("adminMessage","تمت إضافة صور الأعمال بنجاح.");
+ await loadAdminServices();
+ await loadProviders();
 }
 
 $("lang").onclick=()=>{
@@ -470,28 +477,27 @@ $("categories").onclick=e=>{
  const b=e.target.closest("[data-cat]");
  if(b){active=b.dataset.cat;render();}
 };
-
 $("filters").onclick=e=>{
  const b=e.target.closest("[data-filter]");
  if(b){active=b.dataset.filter;render();}
 };
-
 $("searchBtn").onclick=()=>{
  query=$("q").value.trim().toLowerCase();
  render();
 };
-
 $("q").addEventListener("keydown",e=>{
  if(e.key==="Enter")$("searchBtn").click();
 });
 
-$("addBtn").onclick=()=>$("form").showModal();
+$("addBtn").onclick=()=>{
+ clearMessage("formMessage");
+ $("form").showModal();
+};
 $("closeBtn").onclick=()=>$("form").close();
 
 $("providerForm").onsubmit=async e=>{
  e.preventDefault();
  clearMessage("formMessage");
-
  const d=new FormData(e.target);
  const record={
   name:d.get("name").trim(),
@@ -499,19 +505,15 @@ $("providerForm").onsubmit=async e=>{
   category:d.get("category"),
   area:d.get("area").trim(),
   description:d.get("description").trim(),
-  photo_url:d.get("photo_url").trim()||null,
   status:"pending"
  };
-
  $("submitBtn").disabled=true;
  const {error}=await db.from("providers").insert(record);
  $("submitBtn").disabled=false;
-
  if(error){
   showMessage("formMessage","تعذّر التسجيل: "+error.message,true);
   return;
  }
-
  e.target.reset();
  $("form").close();
  alert(t("وصلنا طلبك! ينتظر موافقة الإدارة.","Votre demande est reçue. Elle attend validation."));
@@ -521,15 +523,14 @@ $("cards").onclick=e=>{
  const b=e.target.closest("[data-review]");
  if(!b)return;
  $("reviewProvider").value=b.dataset.review;
+ clearMessage("reviewMessage");
  $("reviewDialog").showModal();
 };
-
 $("closeReview").onclick=()=>$("reviewDialog").close();
 
 $("reviewForm").onsubmit=async e=>{
  e.preventDefault();
  clearMessage("reviewMessage");
-
  const d=new FormData(e.target);
  const record={
   provider_id:d.get("provider_id"),
@@ -538,16 +539,13 @@ $("reviewForm").onsubmit=async e=>{
   comment:d.get("comment").trim(),
   status:"pending"
  };
-
  $("reviewSubmit").disabled=true;
  const {error}=await db.from("reviews").insert(record);
  $("reviewSubmit").disabled=false;
-
  if(error){
   showMessage("reviewMessage","تعذّر إرسال التقييم: "+error.message,true);
   return;
  }
-
  e.target.reset();
  $("reviewDialog").close();
  alert(t("شكراً! تقييمك ينتظر موافقة الإدارة.","Merci ! Votre avis attend validation."));
@@ -558,39 +556,43 @@ $("adminBtn").onclick=()=>{
   $("adminPanel").classList.toggle("hidden");
   if(!$("adminPanel").classList.contains("hidden"))loadAdminServices();
  }else{
+  clearMessage("loginMessage");
   $("loginDialog").showModal();
  }
 };
-
 $("cancelLogin").onclick=()=>$("loginDialog").close();
 
 $("loginForm").onsubmit=async e=>{
  e.preventDefault();
  clearMessage("loginMessage");
-
+ $("loginSubmit").disabled=true;
  const {error}=await db.auth.signInWithPassword({
   email:$("adminEmail").value.trim(),
   password:$("adminPassword").value
  });
-
+ $("loginSubmit").disabled=false;
  if(error){
   showMessage("loginMessage",error.message,true);
   return;
  }
-
  const allowed=await verifyAdmin();
-
  if(!allowed){
   await db.auth.signOut();
-  showMessage("loginMessage","الحساب غير مسجل كمدير.",true);
+  showMessage("loginMessage","الحساب غير مسجل كمدير أو لا يملك صلاحية قراءة جدول admins.",true);
   return;
  }
-
  isAdmin=true;
  $("loginDialog").close();
  $("adminPanel").classList.remove("hidden");
  render();
  await loadAdminServices();
+};
+
+$("logoutBtn").onclick=async()=>{
+ await db.auth.signOut();
+ isAdmin=false;
+ $("adminPanel").classList.add("hidden");
+ render();
 };
 
 $("adminFilter").onchange=loadAdminServices;
@@ -599,18 +601,35 @@ $("reviewFilter").onchange=loadAdminServices;
 $("adminList").onclick=async e=>{
  const b=e.target.closest("[data-provider][data-status]");
  if(!b)return;
-
  b.disabled=true;
- const {error}=await db.from("providers")
-  .update({status:b.dataset.status})
-  .eq("id",b.dataset.provider);
- b.disabled=false;
+ await updateProviderStatus(b.dataset.provider,b.dataset.status);
+};
+$("adminList").onchange=async e=>{
+ const input=e.target.closest("[data-upload]");
+ if(!input)return;
+ await uploadWorkImages(input.dataset.upload,input);
+};
+$("adminReviews").onclick=async e=>{
+ const b=e.target.closest("[data-review-id][data-status]");
+ if(!b)return;
+ b.disabled=true;
+ await updateReviewStatus(b.dataset.reviewId,b.dataset.status);
+};
 
- if(error){
-  showMessage("adminMessage",error.message,true);
+async function startApp(){
+ if(!window.supabase){
+  $("cards").innerHTML='<div class="empty">تعذّر تحميل مكتبة الاتصال. أعد تحميل الصفحة أو جرّب بعد قليل.</div>';
   return;
  }
+ try{
+  await loadProviders();
+ }catch(error){
+  $("cards").innerHTML='<div class="empty">حدث خطأ: '+esc(error.message)+'</div>';
+ }
+}
 
- showMessage("adminMessage","تم تحديث الخدمة بنجاح.");
- await loadAdminServices();
- await loadPr
+render();
+startApp();
+</script>
+</body>
+</html>
