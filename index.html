@@ -732,25 +732,45 @@ async function verifyAdmin(){
  return !error&&!!data;
 }
 
+
+
 function renderAdmin(rows){
  const filter=$("adminFilter").value;
  const shown=filter==="all"?rows:rows.filter(p=>p.status===filter);
+
  if(!shown.length){
   $("adminList").innerHTML='<div class="empty">لا توجد خدمات في هذه القائمة.</div>';
   return;
  }
+
  $("adminList").innerHTML=shown.map(p=>{
   const images=Array.isArray(p.work_images)?p.work_images:[];
+  const end=p.subscription_end_at?new Date(p.subscription_end_at):null;
+  const expired=end&&!isNaN(end.getTime())&&end<=new Date();
+  const paid=p.payment_confirmed===true;
+  const subLabel=expired?"منتهي":paid?"مدفوع": "تجربة مجانية";
+  const endLabel=end&&!isNaN(end.getTime())?end.toLocaleDateString("ar-TN"):"غير محدد";
+
   return `
    <article class="adminCard">
-    <b>${esc(p.name)}</b> <span class="status">${esc(p.status)}</span>
+    <b>${esc(p.name)}</b>
+    <span class="status">${esc(p.status)}</span>
     <p>الهاتف: ${esc(p.phone)}</p>
     <p>الصنف: ${esc((cats.find(c=>c.id===p.category)||{}).ar||p.category)}</p>
     <p>المنطقة: ${esc(p.area)}</p>
     <p>${esc(p.description||"")}</p>
+
+    <hr>
+    <h4>الاشتراك الشهري</h4>
+    <p>الحالة: ${subLabel}</p>
+    <p>السعر: ${Number(p.monthly_price||20)} دينار / شهر</p>
+    <p>تاريخ الانتهاء: ${endLabel}</p>
+
     ${images.length?`<div class="workImages">${images.map(url=>`<img src="${esc(url)}" alt="عمل" loading="lazy">`).join("")}</div>`:""}
+
     <label>إضافة صور أعمال لهذا الحرفي</label>
     <input type="file" accept="image/jpeg,image/png,image/webp" multiple data-upload="${esc(p.id)}">
+
     <div class="adminActions">
      ${p.status!=="approved"?`<button class="approve" data-provider="${esc(p.id)}" data-status="approved">قبول</button>`:""}
      ${p.status!=="rejected"?`<button class="reject" data-provider="${esc(p.id)}" data-status="rejected">رفض</button>`:""}
