@@ -701,8 +701,9 @@ function render(){
 async function loadProviders(){
  $("cards").innerHTML='<div class="empty">جاري تحميل الخدمات...</div>';
  const {data,error}=await db.from("providers")
-  .select("id,name,phone,category,area,description,status,work_images,created_at")
-  .eq("status","approved")
+  .select("id,name,phone,category,area,description,status,work_images,created_at,is_hidden")
+.eq("status","approved")
+.eq("is_hidden",false)
   .order("created_at",{ascending:false});
 
  if(error){
@@ -770,7 +771,14 @@ function renderAdmin(rows){
 
     <label>إضافة صور أعمال لهذا الحرفي</label>
     <input type="file" accept="image/jpeg,image/png,image/webp" multiple data-upload="${esc(p.id)}">
-
+<p>
+ ${p.is_hidden
+  ? '<span style="color:#dc2626">الخدمة مخفية من الموقع</span>'
+  : '<span style="color:#059669">الخدمة ظاهرة للزوار</span>'}
+</p>
+${p.is_hidden
+ ? `<button class="approve" data-hide="${esc(p.id)}" data-value="false">إعادة إظهار الخدمة</button>`
+ : `<button class="reject" data-hide="${esc(p.id)}" data-value="true">إخفاء من الموقع</button>`}
     <div class="adminActions">
      ${p.status!=="approved"?`<button class="approve" data-provider="${esc(p.id)}" data-status="approved">قبول</button>`:""}
      ${p.status!=="rejected"?`<button class="reject" data-provider="${esc(p.id)}" data-status="rejected">رفض</button>`:""}
@@ -1018,6 +1026,33 @@ $("reviewFilter").onchange=loadAdminServices;
 
 
 $("adminList").onclick=async e=>{
+
+ const hide=e.target.closest("[data-hide]");
+
+ if(hide){
+  hide.disabled=true;
+
+  try{
+   const {error}=await db.from("providers")
+    .update({is_hidden:hide.dataset.value==="true"})
+    .eq("id",hide.dataset.hide);
+
+   if(error) throw error;
+
+   alert(hide.dataset.value==="true"
+    ? "تم إخفاء الخدمة من الموقع بنجاح!"
+    : "تمت إعادة إظهار الخدمة بنجاح!");
+
+   await loadAdminServices();
+
+  }catch(err){
+   alert("حدث خطأ: "+err.message);
+   hide.disabled=false;
+  }
+
+  return;
+ }
+
  const renew=e.target.closest("[data-renew]");
 
  if(renew){
