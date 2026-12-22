@@ -1016,12 +1016,40 @@ $("logoutBtn").onclick=async()=>{
 $("adminFilter").onchange=loadAdminServices;
 $("reviewFilter").onchange=loadAdminServices;
 
+
 $("adminList").onclick=async e=>{
+ const renew=e.target.closest("[data-renew]");
+
+ if(renew){
+  renew.disabled=true;
+
+  try{
+   const {data,error}=await db.rpc(
+    "admin_confirm_provider_payment",
+    {p_provider_id:renew.dataset.renew}
+   );
+
+   if(error) throw error;
+
+   alert("تم تأكيد الدفع وتجديد الاشتراك 30 يوماً بنجاح!");
+
+   await loadAdminServices();
+
+  }catch(err){
+   alert("حدث خطأ: "+err.message);
+   renew.disabled=false;
+  }
+
+  return;
+ }
+
  const b=e.target.closest("[data-provider][data-status]");
  if(!b)return;
+
  b.disabled=true;
  await updateProviderStatus(b.dataset.provider,b.dataset.status);
 };
+
 $("adminList").onchange=async e=>{
  const input=e.target.closest("[data-upload]");
  if(!input)return;
